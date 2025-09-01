@@ -1,0 +1,150 @@
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #0b0b1a, #1a0b2b, #0b1a2b, #1a0b1a);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.icerik {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.soz-container {
+    display: block;
+    max-width: 600px;
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.soz-container:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+}
+
+
+#sozKutusu {
+    font-size: 22px;
+    word-wrap: break-word;
+    color: white;
+}
+
+/* Harf harf animasyon */
+@keyframes harfHareketi {
+    0% { opacity: 0; transform: translateY(-20px); text-shadow: 0 0 0px #fff; }
+    50% { opacity: 0.7; transform: translateY(5px); text-shadow: 0 0 8px #fff; }
+    100% { opacity: 1; transform: translateY(0); text-shadow: 0 0 15px #fff; }
+}
+
+/* Buton stili */
+.btn-gradient {
+    background: linear-gradient(45deg, #ff6b6b, #ff9e6b);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.6);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.8);
+}
+
+.btn-gradient:active {
+    transform: scale(0.95) rotate(0deg);
+    box-shadow: 0 3px 10px rgba(255, 107, 107, 0.5);
+}
+
+#kategoriSec {
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    backdrop-filter: blur(6px); /* cam efekti */
+    transition: all 0.3s ease;
+    width: 300px;            /* sabit genişlik */
+    height: 45px;            /* sabit yükseklik */
+    line-height: 45px;       /* dikey ortalama */
+    padding: 0 10px;         /* yatay iç boşluk */
+    text-align: center;
+    white-space: nowrap;     /* tek satır */
+    overflow: hidden;        /* taşanı gizle */
+    text-overflow: ellipsis; /* taşan yazı için ... */
+}
+
+#kategoriSec:hover {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 15px rgba(255,107,107,0.5);
+}
+
+
+/* Yıldızlar */
+.stars, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    z-index: 1;
+}
+
+.glowText {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 5px #ff9e6b, 0 0 15px #ff6b6b, 0 0 25px #ff3b3b;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ff9e6b, 0 0 15px #ff6b6b; }
+    to { text-shadow: 0 0 15px #ff9e6b, 0 0 30px #ff6b6b; }
+}
+
+.yananYazi span {
+    display: inline-block;
+    animation: yanma 1s forwards;
+    opacity: 0;             
+}
+.yananYazi { display: inline-block; }
+
+@keyframes yanma {
+    from { opacity: 0; transform: translateY(20px) scale(0.8); color: #ff9e6b; }
+    to { opacity: 1; transform: translateY(0) scale(1); color: #fff; text-shadow: 0 0 10px #ff6b6b; }
+    0% { opacity: 0; transform: translateY(20px) scale(0.9); color: #ff9e6b; filter: blur(2px); }
+    60% { opacity: 0.9; transform: translateY(-3px) scale(1.02); color: #ffd1b3; filter: blur(0); text-shadow: 0 0 8px #ff6b6b; }
+    100% { opacity: 1; transform: translateY(0) scale(1); color: #fff; text-shadow: 0 0 12px #ff6b6b; }
+}
+
+
+.stars  { box-shadow: 100px 200px white, 300px 400px white, 600px 150px white, 900px 700px white; animation: parildama 2s infinite alternate; }
+.stars2 { box-shadow: 200px 100px white, 400px 600px white, 700px 200px white, 1100px 500px white; animation: parildama 3s infinite alternate; }
+.stars3 { box-shadow: 250px 300px white, 500px 700px white, 800px 100px white, 1000px 600px white; animation: parildama 4s infinite alternate; }
+
+@keyframes parildama { from { opacity: 0.2; } to { opacity: 1; } }
